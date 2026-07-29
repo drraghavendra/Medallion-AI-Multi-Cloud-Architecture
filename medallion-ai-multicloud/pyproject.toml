@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=70", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medallion-ai-multicloud"
+version = "1.0.0"
+description = "Production-grade OOP Medallion Architecture with Data Science, ML and multi-cloud adapters"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "pandas>=2.2",
+  "numpy>=2.0",
+  "scikit-learn>=1.5",
+  "pydantic>=2.8",
+  "PyYAML>=6.0",
+  "joblib>=1.4",
+]
+
+[project.optional-dependencies]
+aws = ["boto3>=1.35"]
+azure = ["azure-identity>=1.19", "azure-storage-blob>=12.23"]
+gcp = ["google-cloud-storage>=2.18"]
+dev = ["pytest>=8.0", "ruff>=0.8", "mypy>=1.13"]
+all-clouds = [
+  "boto3>=1.35",
+  "azure-identity>=1.19",
+  "azure-storage-blob>=12.23",
+  "google-cloud-storage>=2.18",
+]
+
+[project.scripts]
+medallion-ai = "medallion_ai.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+

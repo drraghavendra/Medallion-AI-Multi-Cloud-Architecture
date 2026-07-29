@@ -1,0 +1,21 @@
+environment: production
+provider: gcp
+data_root: data
+model_root: artifacts/models
+report_root: artifacts/reports
+random_seed: 42
+quality:
+  max_invalid_ratio: 0.05
+  min_duration_seconds: 300
+  marathon_distance_m: 42195
+  distance_tolerance_ratio: 0.03
+ml:
+  min_training_rows: 200
+  anomaly_contamination: 0.02
+  test_fraction: 0.20
+  drift_psi_threshold: 0.20
+cloud:
+  bucket_or_container: REPLACE_WITH_GCS_BUCKET
+  prefix: medallion-running
+  azure_account_url: ""
+
