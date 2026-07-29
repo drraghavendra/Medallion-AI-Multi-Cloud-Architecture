@@ -1,10 +1,8 @@
 # Medallion AI Multi-Cloud
 
-A production-oriented refactor and expansion of the educational
-[`yandiandriamasy/medallion-architecture-OOP`](https://github.com/yandiandriamasy/medallion-architecture-OOP)
-running-data project.
 
-The reference repository demonstrates OOP transformations from raw `runs.csv` and
+
+The repository demonstrates OOP transformations from raw `runs.csv` and
 `users.csv` into Silver running records and Gold performance tables. This implementation
 preserves that domain model while adding typed configuration, cloud-neutral storage,
 idempotent versioned outputs, promotion gates, ML scoring, anomaly detection, drift
